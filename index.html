@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131f" />
+    <title>Новогодний корпоратив</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="photo-background" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <button class="music-button" id="musicToggle" type="button" aria-label="Включить музыку" aria-pressed="false">
+      <span class="music-button__icon" aria-hidden="true">♪</span>
+      <span class="music-button__text">Музыка</span>
+    </button>
+    <audio
+      id="musicPlayer"
+      loop
+      preload="none"
+    >
+      <source src="all-i-want-for-christmas-preview.mp3" type="audio/mpeg" />
+    </audio>
+
+    <main class="invitation">
+      <div class="ornament ornament--top" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+
+      <p class="eyebrow">Приглашение</p>
+      <p class="company-signature">От руководства государственного предприятия «Кыргызавтожол-Север»</p>
+
+      <section class="title-block">
+        <p class="pretitle">Новогодний корпоратив</p>
+        <h1><span>Новогодняя ночь</span><small>2026</small></h1>
+      </section>
+
+      <div class="details">
+        <div class="detail">
+          <span class="detail__label">Когда</span>
+          <strong>25 декабря</strong>
+          <small>в 18:00</small>
+        </div>
+
+        <div class="diamond" aria-hidden="true"></div>
+
+        <div class="detail">
+          <span class="detail__label">Где</span>
+          <strong>Rio banquet hall</strong>
+          <small>Банкетный зал</small>
+        </div>
+      </div>
+
+      <p class="message">
+        Вечер блистающих нарядов,<br />
+        вкусных традиций и новых впечатлений
+      </p>
+
+      <div class="countdown" aria-label="До начала корпоратива">
+        <div class="countdown__item"><strong id="countdownDays">00</strong><span>дней</span></div>
+        <div class="countdown__item"><strong id="countdownHours">00</strong><span>часов</span></div>
+        <div class="countdown__item"><strong id="countdownMinutes">00</strong><span>минут</span></div>
+        <div class="countdown__item"><strong id="countdownSeconds">00</strong><span>секунд</span></div>
+      </div>
+
+      <p class="reply-deadline">Ответить до 25 декабря</p>
+
+      <button class="rsvp-button" type="button" id="openRsvp">
+        <span>Подтвердить участие</span>
+        <b aria-hidden="true">→</b>
+      </button>
+
+      <p class="dress-code">Dress code: <strong>Вечерний · чёрный · золото · блеск</strong></p>
+
+      <div class="ornament ornament--bottom" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+    </main>
+
+    <dialog class="rsvp-dialog" id="rsvpDialog">
+      <form method="dialog" id="rsvpForm">
+        <button class="close-button" id="closeRsvp" type="button" aria-label="Закрыть">×</button>
+        <p class="dialog__eyebrow">Новогодняя ночь</p>
+        <h2>Будете с нами?</h2>
+        <label>
+          Имя и фамилия
+          <input type="text" name="name" placeholder="Введите имя и фамилию" required />
+        </label>
+        <label>
+          Статус
+          <select name="status" required>
+            <option value="" selected disabled>Выберите вариант</option>
+            <option value="Приду">Приду</option>
+            <option value="Не смогу">Не смогу</option>
+            <option value="Пока не знаю">Пока не знаю</option>
+          </select>
+        </label>
+        <fieldset class="choice-group">
+          <legend>Готовы ли участвовать в конкурсах?</legend>
+          <div class="choice-list choice-list--inline">
+            <label><input type="radio" name="contests" value="Да" required /> Да</label>
+            <label><input type="radio" name="contests" value="Нет" /> Нет</label>
+          </div>
+        </fieldset>
+        <fieldset class="choice-group">
+          <legend>Планируете ли танцевать?</legend>
+          <div class="choice-list choice-list--inline">
+            <label><input type="radio" name="dancing" value="Да" required /> Да</label>
+            <label><input type="radio" name="dancing" value="Нет" /> Нет</label>
+            <label><input type="radio" name="dancing" value="Посмотрим" /> Посмотрим</label>
+          </div>
+        </fieldset>
+        <fieldset class="choice-group">
+          <legend>Кем вы будете на корпоративе?</legend>
+          <div class="choice-list">
+            <label><input type="radio" name="role" value="Главный танцор вечера" required /> Главный танцор вечера 💃</label>
+            <label><input type="radio" name="role" value="Король караоке" /> Король караоке 🎤</label>
+            <label><input type="radio" name="role" value="Фотограф всех событий" /> Фотограф всех событий 📸</label>
+            <label><input type="radio" name="role" value="Наблюдатель с бокалом сока" /> Наблюдатель с бокалом сока 🥤</label>
+            <label><input type="radio" name="role" value="Уйду последним" /> Уйду последним! 😂</label>
+          </div>
+        </fieldset>
+        <fieldset class="choice-group">
+          <legend>Что для вас самое важное на корпоративе?</legend>
+          <div class="choice-list">
+            <label><input type="checkbox" name="priority" value="Хорошая компания" /> Хорошая компания</label>
+            <label><input type="checkbox" name="priority" value="Вкусная еда" /> Вкусная еда</label>
+            <label><input type="checkbox" name="priority" value="Музыка и танцы" /> Музыка и танцы</label>
+            <label><input type="checkbox" name="priority" value="Весёлые конкурсы" /> Весёлые конкурсы</label>
+            <label><input type="checkbox" name="priority" value="Атмосфера праздника" /> Атмосфера праздника</label>
+          </div>
+        </fieldset>
+        <fieldset class="drink-choice">
+          <legend>Предпочитаемый напиток</legend>
+          <div class="drink-options">
+            <label><input type="checkbox" name="drinks" value="Крепкие напитки" /> Крепкие</label>
+            <label><input type="checkbox" name="drinks" value="Вино" /> Вино</label>
+            <label><input type="checkbox" name="drinks" value="Игристое" /> Игристое</label>
+            <label><input type="checkbox" name="drinks" value="Коктейли" /> Коктейли</label>
+            <label><input type="checkbox" name="drinks" value="Без алкоголя" /> Без алкоголя</label>
+          </div>
+        </fieldset>
+        <label>
+          Комментарий
+          <textarea name="comment" rows="4" placeholder="Дополнительная информация"></textarea>
+        </label>
+        <button class="submit-button" type="submit" value="confirm">Отправить ответ</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      Спасибо! Мы ждём вас на празднике
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
